@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QB Studio — Download</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --border: #30363d;
+    --text: #e0e0e0;
+    --muted: #8b949e;
+    --accent: #3794ff;
+    --green: #26a69a;
+    --orange: #f0a500;
+    --badge-stable: #26a69a;
+    --badge-insider: #f0a500;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+  }
+  .logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 48px;
+  }
+
+  .channels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    max-width: 860px;
+  }
+
+  .channel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+  }
+
+  .channel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .channel-header h2 { font-size: 18px; font-weight: 700; }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+  .badge-stable  { background: var(--badge-stable);  color: #000; }
+  .badge-insider { background: var(--badge-insider); color: #000; }
+
+  .channel-desc {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+
+  .platform-group { margin-bottom: 20px; }
+  .platform-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .platform-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .download-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--bg);
+    font-size: 13px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+  .dl-btn:hover {
+    border-color: var(--accent);
+    background: rgba(55, 148, 255, 0.06);
+  }
+  .dl-btn .left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dl-btn .icon {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+  }
+  .dl-btn .label { font-weight: 500; }
+  .dl-btn .sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .dl-btn .format-tag {
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(55, 148, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .notes {
+    max-width: 860px;
+    width: 100%;
+    margin-top: 32px;
+    padding: 16px 20px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .notes strong { color: var(--text); }
+
+  @media (max-width: 640px) {
+    .channels { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="logo">QB PLATFORM</div>
+<h1>QB Studio</h1>
+<p class="tagline">Quantitative Trading IDE — Powered by VS Code</p>
+
+<div class="channels">
+
+  <!-- STABLE CHANNEL -->
+  <div class="channel">
+    <div class="channel-header">
+      <h2>QB Studio</h2>
+      <span class="badge badge-stable">Stable</span>
+    </div>
+    <p class="channel-desc">
+      Production release. Tested and stable. Recommended for all users.
+    </p>
+
+    <div class="platform-group">
+      <div class="platform-label">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+        Windows
+      </div>
+      <div class="download-buttons">
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/latest/download/QBStudio-1.0.0-win32-x64-setup.exe">
+          <div class="left">
+            <div>
+              <div class="label">System Installer (x64)</div>
+              <div class="sub">Tüm kullanıcılar için — önerilen</div>
+            </div>
+          </div>
+          <span class="format-tag">.EXE</span>
+        </a>
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/latest/download/QBStudio-1.0.0-win32-x64-user-setup.exe">
+          <div class="left">
+            <div>
+              <div class="label">User Installer (x64)</div>
+              <div class="sub">Admin gerektirmez</div>
+            </div>
+          </div>
+          <span class="format-tag">.EXE</span>
+        </a>
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/latest/download/QBStudio-1.0.0-win32-x64.zip">
+          <div class="left">
+            <div>
+              <div class="label">Portable (x64)</div>
+              <div class="sub">Kurulum gerektirmez — taşınabilir</div>
+            </div>
+          </div>
+          <span class="format-tag">.ZIP</span>
+        </a>
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/latest/download/QBStudio-1.0.0-win32-arm64-setup.exe">
+          <div class="left">
+            <div>
+              <div class="label">System Installer (ARM64)</div>
+              <div class="sub">Windows on ARM cihazlar için</div>
+            </div>
+          </div>
+          <span class="format-tag">.EXE</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="platform-group">
+      <div class="platform-label">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18.5c-4.694 0-8.5-3.806-8.5-8.5S7.306 3.5 12 3.5s8.5 3.806 8.5 8.5-3.806 8.5-8.5 8.5z"/></svg>
+        macOS
+      </div>
+      <div class="download-buttons">
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/latest/download/QBStudio-1.0.0-darwin-universal.dmg">
+          <div class="left">
+            <div>
+              <div class="label">Universal (Intel + Apple Silicon)</div>
+              <div class="sub">macOS 12+ — önerilen</div>
+            </div>
+          </div>
+          <span class="format-tag">.DMG</span>
+        </a>
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/latest/download/QBStudio-1.0.0-darwin-arm64.dmg">
+          <div class="left">
+            <div>
+              <div class="label">Apple Silicon (M1/M2/M3/M4)</div>
+              <div class="sub">Sadece ARM Mac</div>
+            </div>
+          </div>
+          <span class="format-tag">.DMG</span>
+        </a>
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/latest/download/QBStudio-1.0.0-darwin-x64.dmg">
+          <div class="left">
+            <div>
+              <div class="label">Intel Mac (x64)</div>
+              <div class="sub">Eski Intel Mac'ler için</div>
+            </div>
+          </div>
+          <span class="format-tag">.DMG</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSIDER CHANNEL -->
+  <div class="channel">
+    <div class="channel-header">
+      <h2>QB Studio Insider</h2>
+      <span class="badge badge-insider">Test</span>
+    </div>
+    <p class="channel-desc">
+      Daily builds with the latest features. May be unstable. For developers and early adopters who want to test new features first.
+    </p>
+
+    <div class="platform-group">
+      <div class="platform-label">Windows</div>
+      <div class="download-buttons">
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/download/insider-latest-windows/QBStudio-Insider-1.0.0-win32-x64-setup.exe">
+          <div class="left">
+            <div>
+              <div class="label">Insider Installer (x64)</div>
+              <div class="sub">Daily build — günlük güncellenir</div>
+            </div>
+          </div>
+          <span class="format-tag">.EXE</span>
+        </a>
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/download/insider-latest-windows/QBStudio-Insider-1.0.0-win32-arm64-setup.exe">
+          <div class="left">
+            <div>
+              <div class="label">Insider Installer (ARM64)</div>
+              <div class="sub">Daily build — ARM</div>
+            </div>
+          </div>
+          <span class="format-tag">.EXE</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="platform-group">
+      <div class="platform-label">macOS</div>
+      <div class="download-buttons">
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/download/insider-latest/QBStudio-Insider-darwin-arm64.dmg">
+          <div class="left">
+            <div>
+              <div class="label">Insider Apple Silicon</div>
+              <div class="sub">Daily build — M serisi</div>
+            </div>
+          </div>
+          <span class="format-tag">.DMG</span>
+        </a>
+        <a class="dl-btn" href="https://github.com/QB-Platform/qb-studio/releases/download/insider-latest/QBStudio-Insider-darwin-x64.dmg">
+          <div class="left">
+            <div>
+              <div class="label">Insider Intel</div>
+              <div class="sub">Daily build — Intel Mac</div>
+            </div>
+          </div>
+          <span class="format-tag">.DMG</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="notes">
+  <strong>macOS:</strong> İndirdikten sonra DMG'yi aç → QB Studio.app'i <code>Applications</code> klasörüne sürükle. İlk açılışta Gatekeeper uyarısı görürseniz: Sağ tık → Aç.<br><br>
+  <strong>Windows:</strong> System Installer'ı yönetici olarak çalıştır. User Installer için yönetici gerektirmez.<br><br>
+  <strong>Lisans:</strong> QB Studio, VS Code (MIT) tabanlıdır. Extensions: <a href="https://open-vsx.org" style="color:var(--accent)">Open VSX Registry</a>
+</div>
+
+</body>
+</html>

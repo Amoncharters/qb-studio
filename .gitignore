@@ -1,0 +1,8 @@
+vscode/
+dist/
+*.tar.gz
+node_modules/
+.DS_Store
+*.keychain
+*.p12
+.env

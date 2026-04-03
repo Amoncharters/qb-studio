@@ -1,0 +1,136 @@
+name: QB Studio — Stable Windows
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: 'Force build'
+        type: boolean
+        default: false
+
+env:
+  QB_VERSION: "1.0.0"
+  VSCODE_VERSION: "1.99.0"
+  QUALITY: "stable"
+
+jobs:
+  # ──────────────────────────────────────────────
+  # PHASE 1: Kaynak kodu derle (sadece bir kez)
+  # ──────────────────────────────────────────────
+  compile:
+    name: Compile (Windows x64)
+    runs-on: windows-2022
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout QB Studio
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Prepare VS Code + Apply Patches
+        shell: bash
+        run: bash prepare_vscode.sh
+
+      - name: Install dependencies
+        working-directory: vscode
+        run: npm install
+
+      - name: Compile
+        working-directory: vscode
+        run: |
+          set NODE_OPTIONS=--max-old-space-size=8192
+          npm run compile
+
+      - name: Archive compiled source
+        shell: bash
+        run: |
+          tar -czf vscode-compiled.tar.gz vscode/
+
+      - name: Upload compiled artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vscode-compiled-windows
+          path: vscode-compiled.tar.gz
+          retention-days: 2
+
+  # ──────────────────────────────────────────────
+  # PHASE 2: Paketleme (x64 + arm64 paralel)
+  # ──────────────────────────────────────────────
+  package:
+    name: Package (${{ matrix.arch }})
+    runs-on: windows-2022
+    needs: compile
+    timeout-minutes: 60
+
+    strategy:
+      matrix:
+        arch: [x64, arm64]
+
+    steps:
+      - name: Checkout QB Studio
+        uses: actions/checkout@v4
+
+      - name: Download compiled source
+        uses: actions/download-artifact@v4
+        with:
+          name: vscode-compiled-windows
+
+      - name: Extract compiled source
+        shell: bash
+        run: tar -xzf vscode-compiled.tar.gz
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Package installers
+        shell: bash
+        env:
+          VSCODE_ARCH: ${{ matrix.arch }}
+          QB_VERSION: ${{ env.QB_VERSION }}
+        run: bash build/windows/package.sh
+
+      - name: Generate checksums
+        shell: bash
+        run: |
+          cd dist
+          for f in *.exe *.msi *.zip; do
+            [ -f "$f" ] && sha256sum "$f" > "$f.sha256"
+          done
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: QBStudio-Windows-${{ matrix.arch }}-${{ env.QB_VERSION }}
+          path: |
+            dist/*.exe
+            dist/*.msi
+            dist/*.zip
+            dist/*.sha256
+          retention-days: 30
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.exe
+            dist/*.msi
+            dist/*.zip
+            dist/*.sha256
+          name: QB Studio v${{ env.QB_VERSION }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

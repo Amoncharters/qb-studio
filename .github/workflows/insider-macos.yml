@@ -1,0 +1,67 @@
+name: QB Studio — Insider (Test) macOS
+
+on:
+  # Her gün gece otomatik build
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+env:
+  QB_VERSION: "1.0.0"
+  VSCODE_VERSION: "1.99.0"
+  QUALITY: "insider"
+
+jobs:
+  build-insider-mac:
+    name: Insider macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: macos-13
+          - arch: arm64
+            runner: macos-14
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install deps
+        run: brew install jq
+
+      - name: Set env
+        run: |
+          echo "OS_NAME=darwin" >> $GITHUB_ENV
+          echo "VSCODE_ARCH=${{ matrix.arch }}" >> $GITHUB_ENV
+
+      - name: Build
+        run: |
+          bash prepare_vscode.sh
+          cd vscode && npm install
+          NODE_OPTIONS="--max-old-space-size=8192" npm run compile
+          cd ..
+          bash build/osx/package.sh
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: QBStudio-Insider-macOS-${{ matrix.arch }}
+          path: dist/
+          retention-days: 7
+
+      - name: Release (pre-release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: insider-latest
+          name: QB Studio Insider (latest)
+          prerelease: true
+          files: dist/*.dmg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

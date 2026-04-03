@@ -1,0 +1,6 @@
+--- a/build/gulpfile.vscode.js
++++ b/build/gulpfile.vscode.js
+@@ -1,4 +1,8 @@
+ // QB Studio binary naming override
++// Original: code → qbstudio
++

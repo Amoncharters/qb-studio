@@ -1,0 +1,78 @@
+name: QB Studio — Insider (Test) Windows
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+env:
+  QB_VERSION: "1.0.0"
+  VSCODE_VERSION: "1.99.0"
+  QUALITY: "insider"
+
+jobs:
+  compile:
+    name: Compile
+    runs-on: windows-2022
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build
+        shell: bash
+        run: |
+          bash prepare_vscode.sh
+          cd vscode && npm install
+          NODE_OPTIONS="--max-old-space-size=8192" npm run compile
+          cd ..
+          tar -czf vscode-compiled.tar.gz vscode/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vscode-compiled-insider-windows
+          path: vscode-compiled.tar.gz
+          retention-days: 1
+
+  package:
+    name: Package (${{ matrix.arch }})
+    needs: compile
+    runs-on: windows-2022
+    strategy:
+      matrix:
+        arch: [x64, arm64]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: vscode-compiled-insider-windows
+
+      - name: Extract + Package
+        shell: bash
+        env:
+          VSCODE_ARCH: ${{ matrix.arch }}
+        run: |
+          tar -xzf vscode-compiled.tar.gz
+          bash build/windows/package.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QBStudio-Insider-Windows-${{ matrix.arch }}
+          path: dist/
+          retention-days: 7
+
+      - name: Release (pre-release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: insider-latest-windows
+          name: QB Studio Insider Windows (latest)
+          prerelease: true
+          files: dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

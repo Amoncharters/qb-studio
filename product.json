@@ -1,0 +1,81 @@
+{
+  "nameShort": "QB Studio",
+  "nameLong": "QB Studio",
+  "applicationName": "qbstudio",
+  "dataFolderName": ".qbstudio",
+  "win32MutexName": "qbstudio",
+  "licenseName": "MIT",
+  "licenseUrl": "https://github.com/QB-Platform/qb-studio/blob/main/LICENSE",
+  "version": "1.0.0",
+  "vscodeVersion": "1.99.0",
+  "commit": "{{COMMIT}}",
+  "date": "{{DATE}}",
+  "quality": "{{QUALITY}}",
+
+  "nameShort": "QB Studio",
+  "win32AppId": "{{WIN32_APPID}}",
+  "win32x64AppId": "{{WIN32_X64_APPID}}",
+  "win32arm64AppId": "{{WIN32_ARM64_APPID}}",
+  "win32UserAppId": "{{WIN32_USERAPPID}}",
+  "win32x64UserAppId": "{{WIN32_X64_USERAPPID}}",
+  "win32arm64UserAppId": "{{WIN32_ARM64_USERAPPID}}",
+  "win32AppUserModelId": "QBPlatform.QBStudio",
+  "win32ShellNameShort": "QB Studio",
+  "win32RegValueName": "QBStudio",
+
+  "darwinBundleIdentifier": "com.qbplatform.qbstudio",
+  "darwinCredentialHelperBundleId": "com.qbplatform.qbstudio.CredentialHelper",
+  "darwinApplicationSuffix": ".app",
+  "darwinDockerfile": "darwin.Dockerfile",
+  "darwinUniversalAssetId": "darwin-universal",
+
+  "linuxIconName": "com.qbplatform.qbstudio",
+
+  "reportIssueUrl": "https://github.com/QB-Platform/qb-studio/issues/new",
+  "urlProtocol": "qbstudio",
+
+  "extensionsGallery": {
+    "serviceUrl": "https://open-vsx.org/vscode/gallery",
+    "itemUrl": "https://open-vsx.org/vscode/item",
+    "resourceUrlTemplate": "https://open-vsx.org/vscode/asset/{publisher}/{name}/{version}/Microsoft.VisualStudio.Code.WebResources/{path}",
+    "controlUrl": "",
+    "recommendationsUrl": ""
+  },
+
+  "linkProtectionTrustedDomains": [
+    "https://open-vsx.org"
+  ],
+
+  "extensionAllowedProposedApi": [],
+
+  "enableTelemetry": false,
+
+  "aiConfig": {
+    "ariaKey": ""
+  },
+
+  "crash-reporter": {
+    "companyName": "QB Platform",
+    "productName": "QB Studio"
+  },
+
+  "checksumFailMoreInfoUrl": "https://github.com/QB-Platform/qb-studio",
+  "documentationUrl": "https://qbplatform.io/docs",
+  "releaseNotesUrl": "https://github.com/QB-Platform/qb-studio/releases",
+  "keyboardShortcutsUrlMac": "https://qbplatform.io/docs/shortcuts/mac",
+  "keyboardShortcutsUrlLinux": "https://qbplatform.io/docs/shortcuts/linux",
+  "keyboardShortcutsUrlWin": "https://qbplatform.io/docs/shortcuts/win",
+  "introductoryVideosUrl": "https://qbplatform.io/docs/intro",
+  "tipsAndTricksUrl": "https://qbplatform.io/docs/tips",
+  "newsletterSignupUrl": "https://qbplatform.io",
+  "twitterUrl": "https://twitter.com/QBPlatform",
+  "requestFeatureUrl": "https://github.com/QB-Platform/qb-studio/issues",
+  "privacyStatementUrl": "https://qbplatform.io/privacy",
+  "showTelemetryOptOut": false,
+
+  "extensionKind": {
+    "pub.name": ["ui"]
+  },
+
+  "builtInExtensions": []
+}
